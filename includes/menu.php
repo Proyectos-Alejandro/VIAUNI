@@ -5,7 +5,8 @@
         $stmtlogo = $pdo->query("SELECT logo, nombre FROM empresa LIMIT 1"); // LOGO Y NOMBRE DE LA EMPRESA //
         $empresa = $stmtlogo->fetch();
         
-        $stmtusuario = $pdo->query("SELECT foto, nombre FROM usuario where id = " . $_SESSION['user_id'] . " LIMIT 1"); // FOTO Y NOMBRE DEL USUARIO LOGUEADO //
+        $stmtusuario = $pdo->prepare("SELECT foto, nombre FROM usuario where id = ? LIMIT 1"); // FOTO Y NOMBRE DEL USUARIO LOGUEADO //
+        $stmtusuario->execute([$_SESSION['user_id']]);
         $perfilusuario = $stmtusuario->fetch();
 
         $stmtmenu = $pdo->query("SELECT OPCION, SECCION FROM menu WHERE ID!=9 AND ID!=10 AND ID!=11 AND ID!=12 ORDER BY ORDEN ASC"); // OPCIONES DE MENÚ PRINCIPAL SELECCIONA TODAS LAS SECCIONES MENOS LA 9, 10 Y 11 //
@@ -68,7 +69,7 @@
                         
                         <input type="checkbox" id="menu-toggle" class="menu-checkbox">
                         <label for="menu-toggle">
-                                <img src="<?php echo '../assets/img/perfilusuario/' . ($perfilusuario['foto']); ?>" alt="<?=$perfilusuario['nombre']?>" class="perfilfoto">
+                                <img src="<?php echo '../assets/img/perfilusuario/' . htmlspecialchars($perfilusuario['foto'] ?? ''); ?>" alt="<?=htmlspecialchars($perfilusuario['nombre'])?>" class="perfilfoto">
                         </label>
                         
                         <div class="submenu">

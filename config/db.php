@@ -10,7 +10,8 @@ try {
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
     ]);
 } catch (PDOException $e) {
-    die("Error en la conexión: " . $e->getMessage());
+    error_log($e->getMessage()); // EL DETALLE SOLO SE GUARDA EN EL LOG DEL SERVIDOR //
+    die("Error en la conexión con la base de datos.");
 }
 ?>
 

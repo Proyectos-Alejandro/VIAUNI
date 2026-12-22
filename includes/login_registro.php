@@ -52,6 +52,7 @@ if (isset($_POST['btn_login'])) {  // COMPROBAR SI LA INFO EXISTE EN LA BASE DE 
 
     if ($usuario && password_verify($password, $usuario['PASSWORD'])) {
 
+        session_regenerate_id(true); // NUEVO ID DE SESIÓN AL ENTRAR //
         $_SESSION['user_id'] = $usuario['ID'];
         $_SESSION['user_nombre'] = $usuario['NOMBRE'];
         $_SESSION['user_foto'] = $usuario['FOTO'];

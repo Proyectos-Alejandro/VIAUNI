@@ -145,9 +145,9 @@
             <?php foreach ($infoviaje as $viaje): ?>
                 <div class="tarjeta_viaje">
                     <div class="tv_cabecera">
-                        <img src="<?php echo '../assets/img/perfilusuario/' . ($viaje['FOTO']); ?>" alt="Foto" class="tv_foto">
+                        <img src="<?php echo '../assets/img/perfilusuario/' . htmlspecialchars($viaje['FOTO'] ?? ''); ?>" alt="Foto" class="tv_foto">
                         <div class="tv_info_conductor">
-                            <h4><?php echo ($viaje['NOMBRE'] . ' ' . $viaje['APELLIDO1'] . ' ' . $viaje['APELLIDO2']); ?></h4>
+                            <h4><?php echo htmlspecialchars($viaje['NOMBRE'] . ' ' . $viaje['APELLIDO1'] . ' ' . $viaje['APELLIDO2']); ?></h4>
                         </div>
                     </div>
 
@@ -161,7 +161,7 @@
                         <div class="tv_detalles_extra">
                             <p><?php echo $viaje['FECHA_HORA']; ?></p>
                             <?php if(!empty($viaje['DESCRIPCION_EXTRA'])): ?>
-                                <p class="nota_extra">"<?php echo $viaje['DESCRIPCION_EXTRA']; ?>"</p>
+                                <p class="nota_extra">"<?php echo htmlspecialchars($viaje['DESCRIPCION_EXTRA'] ?? ''); ?>"</p>
                             <?php endif; ?>
                         </div>
                     </div>

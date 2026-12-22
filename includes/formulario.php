@@ -7,7 +7,7 @@
     if ($accion === 'crear' && $_SERVER['REQUEST_METHOD'] === 'POST') { // SI SE ENVIA UNA FOTO EN EL FORMULARIO SE GUARDA EN LA BASE DE DATOS //
 
         $nombre = $_POST['nombre'];
-        $ID_usuario = $_SESSION['user_id']; 
+        $ID_usuario = $_SESSION['user_id'] ?? null; // NULL SI NO HA INICIADO SESIÓN //
         $email = $_POST['email'];
         $descripcion = $_POST['descripcion'];
         $fecha_hora = date('Y-m-d H:i:s');
@@ -15,9 +15,15 @@
 
         if (!empty($_FILES['imagen_aportada']['name'])) {
             $carpetaImagenes = '../assets/img/fotosformulario/';
-            $nombreImagen = uniqid() . '_' . $_FILES['imagen_aportada']['name'];
+            $tiposPermitidos = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+            $tamanoMaximo = 5 * 1024 * 1024; // 5 MB //
+
+            // EL TIPO SE MIRA EN EL CONTENIDO DEL ARCHIVO, NO EN EL NOMBRE QUE ENVÍA EL USUARIO //
+            $info = $_FILES['imagen_aportada']['error'] === UPLOAD_ERR_OK ? getimagesize($_FILES['imagen_aportada']['tmp_name']) : false;
+            $extension = $info ? ($tiposPermitidos[$info['mime']] ?? null) : null;
+            $nombreImagen = bin2hex(random_bytes(16)) . '.' . $extension;
             
-            if (move_uploaded_file($_FILES['imagen_aportada']['tmp_name'], $carpetaImagenes . $nombreImagen)) {
+            if ($extension && $_FILES['imagen_aportada']['size'] <= $tamanoMaximo && move_uploaded_file($_FILES['imagen_aportada']['tmp_name'], $carpetaImagenes . $nombreImagen)) {
                 $rutafoto = $carpetaImagenes . $nombreImagen;
             }
         }
@@ -79,7 +85,7 @@
 
                 <div class="form_group">
                     <label class="label_form">Imagen a aportar (Opcional)</label>
-                    <input type="file" name="imagen_aportada" class="input_file">
+                    <input type="file" name="imagen_aportada" class="input_file" accept="image/jpeg,image/png,image/webp">
                 </div>
 
                 <button type="submit" class="btn_form" name="btn_formulario">ENVIAR MENSAJE</button>
